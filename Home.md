@@ -58,4 +58,4 @@ Under the hood, it utilizes [this vanilla JavaScript cookie consent](https://git
 
 Once the plugin is installed and activated, the cookie consent modal will start running with its default values out of the box. You can adjust its settings by navigating to wp-admin → “Cookie Consent”.
 
-For more information about configuring the plugin, refer to the Configuration section of this wiki.
+For more information about configuring the plugin, refer to the [Configuration](../Configuration) section of this wiki.
