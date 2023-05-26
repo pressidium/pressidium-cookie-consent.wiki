@@ -135,4 +135,4 @@ You could also use a **regular expression**. For example, to block any script on
 ^(?:https?:)?\/\/(?:www\.)?google-analytics\.com
 ```
 
-For more information about how to block scripts from running, refer to the [Blocking scripts]() section of this wiki.
+For more information about how to block scripts from running, refer to the [Blocking scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
