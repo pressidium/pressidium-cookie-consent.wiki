@@ -1,0 +1,35 @@
+In order to be GDPR-compliant, you need to conditionally load third-party scripts once users have given their consent.
+
+In this section, we’ll explore the various ways to _block_ those scripts from running, until the user has given consent.
+
+## Controlling scripts automatically
+
+![screenshot-7](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/776ea70c-a942-4d24-ad14-28fc583138ff)
+
+1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
+2. Configure the “Blocked Scripts” tab (for more information, refer to the [Blocked Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#blocked-scripts) section of this wiki)
+3. That’s it! :tada:
+
+### How does it work?
+
+The plugin will automatically:
+
+- Scan for any existing `script` tags
+- Use a [mutation observer](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to watch for changes being made to the DOM tree
+- [Monkey patch](https://en.wikipedia.org/wiki/Monkey_patch) the [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) to intercept `script` tags 
+
+## Controlling scripts manually
+
+If your theme/plugin contains a `<script>` tag you can control, you have to:
+
+1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
+2. Set the `type` of your `script` tag to `"text/plain"`
+3. Set the `data-cookiecategory` attribute to `"analytics"` or `"targeting"`
+
+```html
+<script type="text/plain" data-cookiecategory="analytics" src="analytics.js" defer></script>
+
+<script type="text/plain" data-cookiecategory="targeting">
+  // Targeting JavaScript
+</script>
+```
