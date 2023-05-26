@@ -1,0 +1,214 @@
+The plugin exposes the `pressidiumCookieConsent` object on the `window` object.
+
+## Show/hide modals
+
+### `show()`
+
+Show the consent modal.
+
+```js
+pressidiumCookieConsent.show(optionalDelay, createModal)
+```
+
+- `optionalDelay` — (optional) `number`
+- `createModal` — (optional) `boolean`
+
+Pass `true` to the `createModal` parameter to create a modal if it doesn’t exist.
+
+Examples:
+
+```js
+// Immediately show the consent modal
+pressidiumCookieConsent.show();
+
+// Wait 250 ms, then show the consent modal
+pressidiumCookieConsent.show(250);
+
+// Show the consent modal. If it doesn't already exist, create one
+pressidiumCookieConsent.show(0, true);
+```
+
+### `hide()`
+
+Hide the consent modal.
+
+```js
+pressidiumCookieConsent.hide()
+```
+
+Example:
+
+```js
+// Hide the consent modal
+pressidiumCookieConsent.hide();
+```
+
+### `showSettings()`
+
+Show the settings modal.
+
+```js
+pressidiumCookieConsent.showSettings(optionalDelay)
+```
+
+- `optionalDelay` — (optional) `number`
+
+Examples:
+
+```js
+// Immediately show the settings modal
+pressidiumCookieConsent.showSettings();
+
+// Wait 250 ms, then show the settings modal
+pressidiumCookieConsent.showSettings(250);
+```
+
+Keep in mind that you could also create a button (or link) with the `data-cc="c-settings"` attribute to open the settings modal.
+
+```html
+<button type="button" aria-label="View cookie settings" data-cc="c-settings">Cookie settings</button>
+```
+
+### `hideSettings()`
+
+Hide the settings modal.
+
+```js
+pressidiumCookieConsent.hideSettings()
+```
+
+Example:
+
+```js
+// Hide the settings modal
+pressidiumCookieConsent.hideSettings();
+```
+
+## Manage cookies/scripts
+
+### `accept()`
+
+Accept one (or more) cookie categories.
+
+```js
+pressidiumCookieConsent.accept(acceptedCategories, optionalRejectedCategories)
+```
+
+- `acceptedCategories` — `string` or `string[]`
+- `optionalRejectedCategories` — (optional) `string[]`
+
+Examples:
+
+```js
+// Accept all categories
+pressidiumCookieConsent.accept('all');
+
+// Accept none (reject all)
+pressidiumCookieConsent.accept([]);
+
+// Accept only the `analytics` category
+pressidiumCookieConsent.accept('analytics');
+
+// Accept the `analytics` and `targeting` categories
+pressidiumCookieConsent.accept(['analytics', 'targeting']);
+
+// Accept all currently selected categories inside modal
+pressidiumCookieConsent.accept();
+
+// Accept all except of the `analytics` category
+pressidiumCookieConsent.accept('all', ['analytics']);
+
+// Accept all except of the `analytics` and `targeting` categories
+pressidiumCookieConsent.accept('all', ['analytics', 'targeting']);
+```
+
+### `allowedCategory()`
+
+Check if the specified category is allowed (i.e. the user has given consent for that category).
+
+```js
+pressidiumCookieConsent.allowedCategory(categoryName)
+```
+
+- `categoryName` — `string`
+
+Example:
+
+```js
+if (pressidiumCookieConsent.allowedCategory('analytics')) {
+  // User has accepted the cookie consent with the 'analytics' category enabled
+}
+```
+
+### `validCookie()`
+
+Check if the cookie with the specified name exists (and has a non-empty value).
+
+```js
+pressidiumCookieConsent.validCookie(cookieName)
+```
+
+- `cookieName` — `string`
+
+Example:
+
+```js
+if (pressidiumCookieConsent.validCookie('_gid')) {
+  // the `_gid` cookie is set
+}
+```
+
+### `eraseCookies()`
+
+Erase the cookies with the specified name(s).
+
+```js
+pressidiumCookieConsent.eraseCookies(cookieNames, optionalPath, optionalDomains)
+```
+
+- `cookieNames` — `string[]`
+- `path` — (optional) `string`
+- `domains` — (optional) `string[]`
+
+Examples:
+
+```js
+// Erase `cc_cookie` if it exists
+pressidiumCookieConsent.eraseCookies(['cc_cookie']);
+
+// Erase these 2 cookies
+pressidiumCookieConsent.eraseCookies(['cookie1', 'cookie2']);
+
+// Pass the optional `path` parameter
+pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo');
+
+// Pass the optional `path` and `domains` parameters
+pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo', [location.hostname]);
+```
+
+### `loadScript()`
+
+Load a previously blocked script.
+
+```js
+pressidiumCookieConsent.loadScript(path, callback, optionalCustomAttributes)
+```
+
+- `path` — `string`
+- `callback` — `function`
+- `optionalCustomAttributes` — `object[]`
+
+Examples:
+
+```js
+pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js', () => {
+  // Script loaded, do something
+});
+
+pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js', () => {
+  // Script loaded, do something
+}, [
+  { name: 'id', value: 'ga_id' },
+  { name: 'another-attribute', value: 'value' },
+]);
+```
