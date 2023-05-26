@@ -28,7 +28,7 @@ Yes. On wp-admin, go to Settings -> Cookie Consent, select the “General” tab
 
 For example, `<script type="text/plain" data-cookiecategory="analytics" src="analytics.js" defer></script>`
 
-For more information, refer to the [“Blocking scripts” section of our wiki](https://github.com/pressidium/pressidium-cookie-consent/wiki/).
+For more information, refer to the [Blocking scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of our wiki.
 
 #### Can I use the cookie consent plugin programmatically? Are there any other options/features?
 
@@ -44,4 +44,4 @@ Make sure you have clicked the “Save” button on the plugin settings page.
 
 #### Where can I report any bugs and/or request additional features?
 
-If you have spotted any bugs, or would like to request additional features from the plugin, please [file an issue](https://github.com/pressidium/pressidium-cookie-consent/issues/).
+If you have spotted any bugs, or would like to request additional features from the plugin, please [file an issue](https://github.com/pressidium/pressidium-cookie-consent/issues/new).
