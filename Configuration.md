@@ -31,11 +31,11 @@ Under the “General” tab, you’ll find all the basic configuration options, 
     window.pressidiumCookieConsent.show();
     ```
 
-  For more information about the `pressidiumCookieConsent` object, refer to the [“Control programmatically”]() section of this wiki.
+  For more information about the `pressidiumCookieConsent` object, refer to the [Control programmatically](https://github.com/pressidium/pressidium-cookie-consent/wiki/Control-programmatically) section of this wiki.
 
-- **“Auto-clear cookies”** will clear any cookies set on the [“Cookies”](#cookies) tab when the user opts-out of a specific category.
+- **“Auto-clear cookies”** will clear any cookies set on the [Cookies](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#cookies) tab when the user opts-out of a specific category.
 
-- **“Page scripts”** will manage third-party script tags. For more information on how to block them, refer to the [“Blocking Scripts”]() section of this wiki.
+- **“Page scripts”** will manage third-party script tags. For more information on how to block them, refer to the [Blocking Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
 
 ### Basic configuration options
 
@@ -74,7 +74,7 @@ For each cookie, fill its:
 
 Note that the cookie **names** can be either exact matches or regular expressions (if you select the “Is Regex?” toggle).
 
-The cookie tables will be displayed on the settings modal under the “Analytics” or “Targeting” cookies respectively. They will also be used by the [“Auto-clear cookies”]() feature, which will clear these cookies when a user opts-out of their category.
+The cookie tables will be displayed on the settings modal under the “Analytics” or “Targeting” cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
 
 ## Translations
 
