@@ -10,7 +10,7 @@ The plugin’s settings are split into seven tabs:
 
 ## General
 
-![screenshot-1](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/60d196ad-ba65-426b-a3c1-7fe3a78165a7)
+![screenshot-1](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/c0bb60b8-1675-48b7-b3d5-c93fa4305ea2)
 
 Under the “General” tab, you’ll find all the basic configuration options, toggleable features, color palette, etc.
 
