@@ -1,4 +1,4 @@
-The plugin’s settings are split into six tabs:
+The plugin’s settings are split into seven tabs:
 
 - General
 - Cookies
@@ -6,6 +6,7 @@ The plugin’s settings are split into six tabs:
 - Consent Modal
 - Settings Modal
 - Blocked Scripts
+- Logs
 
 ## General
 
@@ -136,3 +137,9 @@ You could also use a **regular expression**. For example, to block any script on
 ```
 
 For more information about how to block scripts from running, refer to the [Blocking scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
+
+## Logs
+
+![screenshot-8](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/3421a045-d9cc-46a9-847a-fb3400e13392)
+
+Under the “Logs” tab, you’ll find logs and other information, useful for debugging.
