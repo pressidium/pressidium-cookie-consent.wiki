@@ -61,7 +61,7 @@ Then, adjust any color you wish individually.
 
 ## Cookies
 
-![screenshot-3](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/ba57eccc-5d39-41b5-94f2-77e2b63c820c)
+![screenshot-3](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/5c7513ec-95a2-4864-b734-72465b407651)
 
 List all of your **analytics** and **targeting** cookies.
 
@@ -79,7 +79,7 @@ The cookie tables will be displayed on the settings modal under the “Analytics
 
 ## Translations
 
-![screenshot-4](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/d28f0f52-785a-44b4-936a-aaac43169763)
+![screenshot-4](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/c93e4ef6-8e36-448d-a0de-22eea41c8ba0)
 
 On the “Translations” tab, you can select the **language auto-detection strategy**:
 
@@ -92,7 +92,7 @@ By default, the **English** (🇬🇧) translation will be prepopulated for you.
 
 ## Consent Modal
 
-![screenshot-5](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/34318842-7cc5-4954-8dc8-e257ca6baafd)
+![screenshot-5](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/9651d7b2-c48a-4e50-81bd-ce0c0d4ccac0)
 
 Select the **layout**, **position**, **transition**, and adjust the **buttons** of the consent modal.
 
@@ -108,7 +108,7 @@ At any point, you can click the **“Preview Settings”** button to preview the
 
 ## Blocked Scripts
 
-![screenshot-7](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/63a33f0f-21ab-4db4-a288-bfb1b914d552)
+![screenshot-7](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/7610f687-32e1-4767-99c5-72125a99b15a)
 
 On the “Blocked Scripts” tab, you can block third-party scripts from loading until the user has given consent. That way, they won’t set any cookies that the user hasn’t explicitly consented to.
 
