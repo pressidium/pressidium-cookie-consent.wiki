@@ -4,7 +4,7 @@ In this section, we’ll explore the various ways to _block_ those scripts from 
 
 ## Controlling scripts automatically
 
-![screenshot-7](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/776ea70c-a942-4d24-ad14-28fc583138ff)
+![screenshot-7](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/d75a6c81-ee9d-47d5-8444-16504296ad61)
 
 1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
 2. Configure the “Blocked Scripts” tab (for more information, refer to the [Blocked Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#blocked-scripts) section of this wiki)
