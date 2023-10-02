@@ -149,6 +149,13 @@ To enable the consent recording, you’ll have to turn on the “Record consents
 
 You can also export all recorded consents into a CSV file by clicking the “Export CSV” button, or permanently delete all recorded consents by clicking the “Clear Records” button and then “Delete records” in the confirmation modal.
 
+Note that the “Location” information is only recorded if the server responds with one of the following headers:
+
+- `MM_COUNTRY_CODE`
+- `GEOIP_COUNTRY_CODE`
+- `HTTP_CF_IPCOUNTRY`
+- `HTTP_X_COUNTRY_CODE`
+
 ## Logs
 
 ![screenshot-9](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/3421a045-d9cc-46a9-847a-fb3400e13392)
