@@ -1,4 +1,4 @@
-The plugin’s settings are split into seven tabs:
+The plugin’s settings are split into eight tabs:
 
 - General
 - Cookies
@@ -6,6 +6,7 @@ The plugin’s settings are split into seven tabs:
 - Consent Modal
 - Settings Modal
 - Blocked Scripts
+- Consent Records
 - Logs
 
 ## General
@@ -15,15 +16,15 @@ The plugin’s settings are split into seven tabs:
 Under the “General” tab, you’ll find all the basic configuration options, toggleable features, color palette, etc.
 
 ### Toggleable features
-
-| Option                 | Enabled                                                                                                | Disabled                                                        |
-|------------------------|--------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| **Autorun**            | Will show the cookie consent as soon as possible                                                       | You will have to manually call the `.show()` method             |
-| **Force consent**      | Page navigation will be blocked until user action                                                      | Users will be able to navigate without needing to consent first |
-| **Auto-clear cookies** | Cookies will be deleted automatically when user opts-out of a specific category inside cookie settings | Cookies will have to be deleted manually                        |
-| **Page scripts**       | Will manage existing third-party script tags                                                           | Won't manage existing third-party script tags                   |
-| **Hide from bots**     | Won't run when a bot/crawler/webdriver is detected                                                     | Will always run, even when a bot/crawler/webdriver is detected  |
-| **Re-consent**         | Will ask users to “re-consent” when a cookies list changes                                             | Won't ask users for consent more than once                      |
+| Option                 | Enabled                                                                                                | Disabled                                                          |
+|------------------------|--------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| **Autorun**            | Will show the cookie consent as soon as possible                                                       | You will have to manually call the `.show()` method               |
+| **Force consent**      | Page navigation will be blocked until user action                                                      | Users will be able to navigate without needing to consent first   |
+| **Auto-clear cookies** | Cookies will be deleted automatically when user opts-out of a specific category inside cookie settings | Cookies will have to be deleted manually                          |
+| **Page scripts**       | Will manage existing third-party script tags                                                           | Won't manage existing third-party script tags                     |
+| **Hide from bots**     | Won't run when a bot/crawler/webdriver is detected                                                     | Will always run, even when a bot/crawler/webdriver is detected    |
+| **Re-consent**         | Will ask users to “re-consent” when a cookies list changes                                             | Won't ask users for consent more than once                        |
+| **Record consents**    | Will record user consents to be able to provide proof of consent for auditing purposes                 | Won't record any user consents                                    |
 
 - **“Autorun”** will show the cookie consent as soon as possible. If disabled, you’ll have to manually call the `.show()` method of the global `pressidiumCookieConsent` object.
 
@@ -138,8 +139,18 @@ You could also use a **regular expression**. For example, to block any script on
 
 For more information about how to block scripts from running, refer to the [Blocking scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
 
+## Consent Records
+
+![screenshot-8](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/ce5c0cf8-b0b3-474a-a801-ddc314913160)
+
+Under the “Consent Records” tab, you’ll find all the consent records that have been collected by the plugin.
+
+To enable the consent recording, you’ll have to turn on the “Record consents” option, under the General tab.
+
+You can also export all recorded consents into a CSV file by clicking the “Export CSV” button, or permanently delete all recorded consents by clicking the “Clear Records” button and then “Delete records” in the confirmation modal.
+
 ## Logs
 
-![screenshot-8](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/3421a045-d9cc-46a9-847a-fb3400e13392)
+![screenshot-9](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/3421a045-d9cc-46a9-847a-fb3400e13392)
 
 Under the “Logs” tab, you’ll find logs and other information, useful for debugging.
