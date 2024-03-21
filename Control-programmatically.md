@@ -212,3 +212,33 @@ pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.j
   { name: 'another-attribute', value: 'value' },
 ]);
 ```
+
+## Event listeners
+
+### `pressidium-cookie-consent-accepted`
+
+A custom event that gets triggered:
+
+* At the first moment that consent is given
+* After every page load, if consent ("accept" or "reject" action) has already been given
+
+```js
+window.addEventListener('pressidium-cookie-consent-accepted', (event) => {
+  // `cookie` contains the current value of the consent cookie
+  const { cookie } = event.detail;
+});
+```
+
+### `pressidium-cookie-consent-changed`
+
+A custom event that gets triggered:
+
+* When the user changes their preferences (i.e. accepts/rejects a cookie category), only if consent has already been given
+
+```js
+window.addEventListener('pressidium-cookie-consent-accepted', (event) => {
+  // `cookie` contains the current value of the consent cookie
+  // `changedCategories` is an array of the categories whose state (accepted/rejected) just changed
+  const { cookie, changedCategories } = event.detail;
+});
+```
