@@ -24,7 +24,7 @@ If your theme/plugin contains a `<script>` tag you can control, you have to:
 
 1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
 2. Set the `type` of your `script` tag to `"text/plain"`
-3. Set the `data-cookiecategory` attribute to `"analytics"` or `"targeting"`
+3. Set the `data-cookiecategory` attribute to `"analytics"`, `"targeting"`, or `"preferences"`
 
 ```html
 <script type="text/plain" data-cookiecategory="analytics" src="analytics.js" defer></script>
