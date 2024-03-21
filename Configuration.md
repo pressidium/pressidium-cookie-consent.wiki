@@ -65,7 +65,7 @@ Then, adjust any color you wish individually.
 
 ![screenshot-3](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/5c7513ec-95a2-4864-b734-72465b407651)
 
-List all of your **analytics** and **targeting** cookies.
+List all of your **analytics**, **targeting**, and **preferences** cookies.
 
 For each cookie, fill its:
 
@@ -77,7 +77,7 @@ For each cookie, fill its:
 
 Note that the cookie **names** can be either exact matches or regular expressions (if you select the “Is Regex?” toggle).
 
-The cookie tables will be displayed on the settings modal under the “Analytics” or “Targeting” cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
+The cookie tables will be displayed on the settings modal under the “Analytics”, “Targeting”, “Preferences” or  cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
 
 ## Translations
 
