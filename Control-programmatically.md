@@ -213,7 +213,7 @@ pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.j
 ]);
 ```
 
-## Event listeners
+## Events
 
 ### `pressidium-cookie-consent-accepted`
 
