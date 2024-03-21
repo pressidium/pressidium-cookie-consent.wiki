@@ -5,6 +5,7 @@ The plugin’s settings are split into eight tabs:
 - Translations
 - Consent Modal
 - Settings Modal
+- Consent Mode
 - Blocked Scripts
 - Consent Records
 - Logs
@@ -106,6 +107,27 @@ At any point, you can click the **“Preview Consent”** button to preview the 
 Select the **layout**, **position**, and **transition** of the settings modal.
 
 At any point, you can click the **“Preview Settings”** button to preview the settings modal with the currently selected settings. Note that your changes won’t be saved until you click the “Save” button.
+
+## Consent Mode
+
+![screenshot-gtag](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/c8d86198-d86e-404c-86eb-2796901ae471)
+
+On the “Consent Mode” tab, you can enable [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) v2 (GCM) and integrate with:
+
+* Google tag (gtag.js)
+* Google Tag Manager (GTM)
+
+If you’re using Google tag, you can configure everything directly from the plugin’s settings page.
+
+![screenshot-gtm](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/40a36e1b-4431-4c66-b163-d81fba66e965)
+
+If you’re using Google Tag Manager, you can download our [Google Tag Manager custom template](https://github.com/pressidium/pressidium-cookie-consent-gtm-template) and configure everything via Tag Manager.
+
+Selecting **Google Tag Manager (GTM) template** as the Implementation will show a panel containing step-by-step directions that will guide you through
+
+* Importing the Google Tag Manager template
+* Create a new tag
+* Configuring the Pressidium Cookie Consent tag
 
 ## Blocked Scripts
 
