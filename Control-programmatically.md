@@ -63,9 +63,10 @@ pressidiumCookieConsent.showSettings();
 pressidiumCookieConsent.showSettings(250);
 ```
 
-Keep in mind that you could also create a button (or link) with the `data-cc="c-settings"` attribute to open the settings modal.
+Keep in mind that by appending the `data-cc="c-settings"` attribute to a button (or link) within the consent modal, users can access the settings modal.
 
 ```html
+<!-- button with the `data-cc="c-settings"` attribute in the consent modal -->
 <button type="button" aria-label="View cookie settings" data-cc="c-settings">Cookie settings</button>
 ```
 
