@@ -9,7 +9,7 @@ This block is particularly useful for websites that have a distinct cookie polic
 
 ## Not using the Block Editor?
 
-You could use the `[pressidium_cookie_consent_cookies]` shortcode instead, learn more about it at the [Shortcodes]() section of this wiki.
+You could use the `[pressidium_cookie_consent_cookies]` shortcode instead, learn more about it at the [Shortcode](https://github.com/pressidium/pressidium-cookie-consent/wiki/Shortcode) section of this wiki.
 
 ## Getting started
 
