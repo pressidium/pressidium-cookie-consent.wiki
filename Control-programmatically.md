@@ -1,8 +1,12 @@
+The plugin exposes both client-side and server-side APIs to control the cookie consent modal programmatically.
+
+## Client-side API
+
 The plugin exposes the `pressidiumCookieConsent` object on the `window` object.
 
-## Show/hide modals
+### Show/hide modals
 
-### `show()`
+#### `show()`
 
 Show the consent modal.
 
@@ -28,7 +32,7 @@ pressidiumCookieConsent.show(250);
 pressidiumCookieConsent.show(0, true);
 ```
 
-### `hide()`
+#### `hide()`
 
 Hide the consent modal.
 
@@ -43,7 +47,7 @@ Example:
 pressidiumCookieConsent.hide();
 ```
 
-### `showSettings()`
+#### `showSettings()`
 
 Show the settings modal.
 
@@ -70,7 +74,7 @@ Keep in mind that by appending the `data-cc="c-settings"` attribute to a button 
 <button type="button" aria-label="View cookie settings" data-cc="c-settings">Cookie settings</button>
 ```
 
-### `hideSettings()`
+#### `hideSettings()`
 
 Hide the settings modal.
 
@@ -85,9 +89,9 @@ Example:
 pressidiumCookieConsent.hideSettings();
 ```
 
-## Manage cookies/scripts
+### Manage cookies/scripts
 
-### `accept()`
+#### `accept()`
 
 Accept one (or more) cookie categories.
 
@@ -123,7 +127,7 @@ pressidiumCookieConsent.accept('all', ['analytics']);
 pressidiumCookieConsent.accept('all', ['analytics', 'targeting']);
 ```
 
-### `allowedCategory()`
+#### `allowedCategory()`
 
 Check if the specified category is allowed (i.e. the user has given consent for that category).
 
@@ -141,7 +145,7 @@ if (pressidiumCookieConsent.allowedCategory('analytics')) {
 }
 ```
 
-### `validCookie()`
+#### `validCookie()`
 
 Check if the cookie with the specified name exists (and has a non-empty value).
 
@@ -159,7 +163,7 @@ if (pressidiumCookieConsent.validCookie('_gid')) {
 }
 ```
 
-### `eraseCookies()`
+#### `eraseCookies()`
 
 Erase the cookies with the specified name(s).
 
@@ -187,7 +191,7 @@ pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo');
 pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo', [location.hostname]);
 ```
 
-### `loadScript()`
+#### `loadScript()`
 
 Load a previously blocked script.
 
@@ -214,9 +218,9 @@ pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.j
 ]);
 ```
 
-## Events
+### Events
 
-### `pressidium-cookie-consent-accepted`
+#### `pressidium-cookie-consent-accepted`
 
 A custom event that gets triggered:
 
@@ -230,7 +234,7 @@ window.addEventListener('pressidium-cookie-consent-accepted', (event) => {
 });
 ```
 
-### `pressidium-cookie-consent-changed`
+#### `pressidium-cookie-consent-changed`
 
 A custom event that gets triggered:
 
@@ -242,4 +246,42 @@ window.addEventListener('pressidium-cookie-consent-accepted', (event) => {
   // `changedCategories` is an array of the categories whose state (accepted/rejected) just changed
   const { cookie, changedCategories } = event.detail;
 });
+```
+
+## Server-side API
+
+The plugin exposes global functions that you can use in your PHP code.
+
+### `pressidium_cookie_consent_get_cookies()`
+
+> [!CAUTION]
+> This function will be included in version `1.8.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Return an array containing all cookie categories and their cookies.
+
+```php
+pressidium_cookie_consent_get_cookies()
+```
+
+**Returns**
+
+_(array)_ an `array` of cookie categories, where each category is an `array` of all of its listed cookies.
+
+**Example**
+
+```php
+array(
+    'necessary' => array(
+        array(
+            'name'        => 'pressidium_cookie_consent',
+            'domain'      => 'example.com',
+            'expiration'  => '6 months',
+            'path'        => '/',
+            'description' => 'Pressidium Cookie Consent to store cookie consent preferences.',
+            'is_regex'    => false,
+        ),
+        // ...
+    ),
+    // ...
+)
 ```
