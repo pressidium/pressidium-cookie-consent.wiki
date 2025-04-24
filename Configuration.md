@@ -90,7 +90,7 @@ The cookie tables will be displayed on the settings modal under the “Analytics
 ![Translations](https://github.com/user-attachments/assets/ccbabd6a-c054-4141-bf38-9c6e5095ccfb)
 
 > [!TIP]
-> You may also leverage AI to automatically translate your cookie consent banner and its modal to any language. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
+> You may also leverage AI to automatically translate your cookie consent banner and its modals to any language. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
 
 On the “Translations” tab, you can select the **language auto-detection strategy**:
 
