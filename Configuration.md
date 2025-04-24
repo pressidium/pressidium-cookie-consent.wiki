@@ -68,6 +68,9 @@ Then, adjust any color you wish individually.
 
 ![Cookie tables](https://github.com/user-attachments/assets/a76636ab-0b3e-495a-8cf7-0ef31fe917f4)
 
+> [!TIP]
+> You may also leverage AI to automatically generate descriptions for the cookies used on the website. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
+
 List all of your **analytics**, **targeting**, and **preferences** cookies.
 
 For each cookie, fill its:
@@ -82,11 +85,12 @@ Note that the cookie **names** can be either exact matches or regular expression
 
 The cookie tables will be displayed on the settings modal under the “Analytics”, “Targeting”, “Preferences” or  cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
 
-You can also leverage AI to automatically generate descriptions for the cookies used on the website. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
-
 ## Translations
 
 ![Translations](https://github.com/user-attachments/assets/ccbabd6a-c054-4141-bf38-9c6e5095ccfb)
+
+> [!TIP]
+> You may also leverage AI to automatically translate your cookie consent banner and its modal to any language. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
 
 On the “Translations” tab, you can select the **language auto-detection strategy**:
 
@@ -96,8 +100,6 @@ On the “Translations” tab, you can select the **language auto-detection stra
 Then, add languages and fill their translations.
 
 By default, the **English** (🇬🇧) translation will be prepopulated for you.
-
-You can also leverage AI to automatically translate your cookie consent banner and its modal to any language. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
 
 ## Modals
 
