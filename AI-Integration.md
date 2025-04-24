@@ -6,7 +6,7 @@
 > [!WARNING]
 > AI-generated translations and cookie descriptions may occasionally be inaccurate or misleading. Always review and verify the output.
 
-Pressidium Cookie Consent integrates with AI to allow users to translate the cookie consent banner into their preferred language, or generate descriptions for the cookies used on the site. The plugin supports multiple AI providers, including OpenAI and Google, with models like `gpt-4o` and `gemini-2.0-flash`.
+Pressidium Cookie Consent integrates with AI to allow users to translate the cookie consent banner, or generate descriptions for the cookies used on the website. The plugin supports multiple AI providers, including OpenAI and Google, with models like `gpt-4o` and `gemini-2.0-flash`.
 
 ## Getting started
 
