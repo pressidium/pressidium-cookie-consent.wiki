@@ -48,7 +48,7 @@ Select the AI provider you want to use, and enter your API key.
   <img src="https://github.com/user-attachments/assets/e6e2e94d-a189-476b-81fc-ea735124e540" width="600" />
 </p>
 
-Currently, the plugin supports the following AI providrs:
+Currently, the plugin supports the following AI providers:
 
 * [OpenAI](https://openai.com/)
 * [Gemini](https://gemini.google.com/)
@@ -161,7 +161,7 @@ Please check your AI settings and ensure that you have entered a valid API key a
 
 >The AI does not have enough information to generate a description for this cookie. Please provide a description manually.
 
-This error message indicates that the AI was unable to generate a description for the selected cookie. This is intended behavior, as the AI may not have enough information to generate a meaningful description, so an error message is displayed instead of providing potentially inaccurate information.
+This error message indicates that the AI was unable to generate a description for the selected cookie. This is intended behavior, as the AI may not have enough information to generate a accurate description, so an error message is displayed instead of providing potentially inaccurate information.
 
 Please provide a description manually for the selected cookie.
 
