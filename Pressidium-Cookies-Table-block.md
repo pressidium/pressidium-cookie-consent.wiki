@@ -1,8 +1,5 @@
 ![Pressidium Cookies Table block](https://github.com/user-attachments/assets/852e2c1e-5865-4ab6-8b7d-3d9d64b9c821)
 
-> [!CAUTION]
-> This wiki page is about version `1.8.0` of the Pressidium Cookie Consent plugin, which has not been released yet. The information provided here is subject to change.
-
 The **Pressidium Cookies Table** block displays a dynamic table listing all cookies under the selected category, making it easy for users to understand what cookies are being used on the site.
 
 This block is particularly useful for websites that have a distinct cookie policy page.
