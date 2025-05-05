@@ -1,8 +1,5 @@
 ![AI Translate Language](https://github.com/user-attachments/assets/f5771f7c-883b-4bcd-a440-e25889d3c751)
 
-> [!CAUTION]
-> This wiki page is about version `1.8.0` of the Pressidium Cookie Consent plugin, which has not been released yet. The information provided here is subject to change.
-
 > [!WARNING]
 > AI-generated translations and cookie descriptions may occasionally be inaccurate or misleading. Always review and verify the output.
 
