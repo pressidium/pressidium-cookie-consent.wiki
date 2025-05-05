@@ -254,9 +254,6 @@ The plugin exposes global functions that you can use in your PHP code.
 
 ### `pressidium_cookie_consent_get_cookies()`
 
-> [!CAUTION]
-> This function will be included in version `1.8.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
 Return an array containing all cookie categories and their cookies.
 
 ```php
