@@ -1,8 +1,5 @@
 ![Cookies shortcode](https://github.com/user-attachments/assets/444c192a-d971-4d3b-b4b6-195cc8651a5a)
 
-> [!CAUTION]
-> This wiki page is about version `1.8.0` of the Pressidium Cookie Consent plugin, which has not been released yet. The information provided here is subject to change.
-
 The `[pressidium_cookie_consent_cookies]` shortcode displays a table listing all cookies under the specified category, making it easy for users to understand what cookies are being used on the site.
 
 This shortcode is particularly useful for websites that have a distinct cookie policy page.
