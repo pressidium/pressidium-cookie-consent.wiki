@@ -24,6 +24,9 @@ Automatic installation is the easiest option — WordPress will handle the file 
 
 ### Setting it up for development
 
+> [!NOTE]
+> **Interested in contributing?** Thank you! You’ll find everything you need in [`CONTRIBUTING.md`](https://github.com/pressidium/pressidium-cookie-consent/blob/master/CONTRIBUTING.md)
+
 1. Install Composer dependencies
 
     ```
