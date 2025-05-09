@@ -282,3 +282,23 @@ array(
     // ...
 )
 ```
+
+## Hooks
+
+The plugin exposes actions and filters that you can use in your PHP code.
+
+### `pressidium_cookie_consent_logs_path` filter
+
+> [!CAUTION]
+> This filter will be included in version `1.9.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Filters the path to the log file.
+
+```php
+apply_filters( 'pressidium_cookie_consent_logs_path', string $log_path )
+```
+
+**Parameters**
+
+`$log_path`  
+_(string)_ Path to the log file.
