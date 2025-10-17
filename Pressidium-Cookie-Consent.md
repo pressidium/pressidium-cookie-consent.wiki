@@ -3,7 +3,7 @@ Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie co
 ## Requirements
 
 - **WordPress 6.0** or later
-- **PHP 7.4** or later
+- **PHP 8.1** or later
 
 ## Installation
 
