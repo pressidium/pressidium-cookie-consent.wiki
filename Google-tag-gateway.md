@@ -1,5 +1,5 @@
 > [!CAUTION]
-> This feature will be included in version `1.10.0` of the Pressidium Cookie Consent plugin. **It has not been released yet.** The information provided here is subject to change.
+> This feature will be included in version `1.9.0` of the Pressidium Cookie Consent plugin. **It has not been released yet.** The information provided here is subject to change.
 
 With [Google tag gateway for advertisers](https://developers.google.com/tag-platform/tag-manager/gateway/), you can serve a Google tag from your own domain using your CDN, load balancer, or web server. This first-party setup routes measurement requests through your domain, improving **data accuracy** and **privacy compliance**.
 
