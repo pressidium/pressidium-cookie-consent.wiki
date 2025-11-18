@@ -78,6 +78,34 @@ Explore available models and compare their capabilities on the respective provid
 * [OpenAI models](https://platform.openai.com/docs/models)
 * [Gemini models](https://ai.google.dev/gemini-api/docs/models)
 
+At the moment, the plugin supports the following models:
+
+| Model name            | Model identifier               | Provider |
+|-----------------------|--------------------------------|----------|
+| GPT-4 turbo           | `gpt-4-turbo`                  | OpenAI   |
+| GPT-4.1 mini          | `gpt-4.1-mini`                 | OpenAI   |
+| GPT-4                 | `gpt-4`                        | OpenAI   |
+| GPT-4.1               | `gpt-4.1`                      | OpenAI   |
+| GPT-4.1 nano          | `gpt-4.1-nano`                 | OpenAI   |
+| o1-pro                | `o1-pro`                       | OpenAI   |
+| o1                    | `o1`                           | OpenAI   |
+| GPT-4o mini           | `gpt-4o-mini`                  | OpenAI   |
+| GPT-5 mini            | `gpt-5-mini`                   | OpenAI   |
+| GPT-5                 | `gpt-5`                        | OpenAI   |
+| GPT-5 nano            | `gpt-5-nano`                   | OpenAI   |
+| GPT-5.1               | `gpt-5.1`                      | OpenAI   |
+| o3 mini               | `o3-mini`                      | OpenAI   |
+| GPT-3.5 turbo         | `gpt-3.5-turbo`                | OpenAI   |
+| GPT-4o                | `gpt-4o`                       | OpenAI   |
+| o4-mini               | `o4-mini`                      | OpenAI   |
+| GPT-5 pro             | `gpt-5-pro`                    | OpenAI   |
+| o3                    | `o3`                           | OpenAI   |
+| Gemini 2.5 Flash      | `models/gemini-2.5-flash`      | Google   |
+| Gemini 2.5 Pro        | `models/gemini-2.5-pro`        | Google   |
+| Gemini 2.0 Flash      | `models/gemini-2.0-flash`      | Google   |
+| Gemini 2.0 Flash-Lite | `models/gemini-2.0-flash-lite` | Google   |
+| Gemini 2.5 Flash-Lite | `models/gemini-2.5-flash-lite` | Google   |
+
 That’s it! You have successfully configured the AI integration. You can now use the AI features to generate translations and cookie descriptions :tada:
 
 ## Generating translations
