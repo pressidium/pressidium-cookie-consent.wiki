@@ -74,6 +74,24 @@ Keep in mind that by appending the `data-cc="c-settings"` attribute to a button 
 <button type="button" aria-label="View cookie settings" data-cc="c-settings">Cookie settings</button>
 ```
 
+#### `showPreferences()`
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Show the preferences modal. Use this instead of `showSettings()`.
+
+```js
+pressidiumCookieConsent.showPreferences()
+```
+
+Examples:
+
+```js
+// Immediately show the preferences modal
+pressidiumCookieConsent.showPreferences();
+```
+
 #### `hideSettings()`
 
 Hide the settings modal.
@@ -87,6 +105,24 @@ Example:
 ```js
 // Hide the settings modal
 pressidiumCookieConsent.hideSettings();
+```
+
+#### `hidePreferences()`
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Hide the preferences modal.
+
+```js
+pressidiumCookieConsent.hidePreferences()
+```
+
+Example:
+
+```js
+// Hide the preferences modal
+pressidiumCookieConsent.hidePreferences();
 ```
 
 ### Manage cookies/scripts
