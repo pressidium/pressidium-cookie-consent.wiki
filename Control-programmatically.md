@@ -289,9 +289,6 @@ The plugin exposes actions and filters that you can use in your PHP code.
 
 ### `pressidium_cookie_consent_logs_path` filter
 
-> [!CAUTION]
-> This filter will be included in version `1.9.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
 Filters the path to the log file.
 
 ```php
@@ -302,3 +299,85 @@ apply_filters( 'pressidium_cookie_consent_logs_path', string $log_path )
 
 `$log_path`  
 _(string)_ Path to the log file.
+
+### `pressidium_cookie_consent_tag_gateway_host` filter
+
+Filters the host the Google tag gateway proxy sends requests to.
+
+```php
+apply_filters( 'pressidium_cookie_consent_tag_gateway_host', string $host )
+```
+
+**Parameters**
+
+`$host`
+_(string)_ The `*.fps.goog` host the Google tag gateway proxy sends requests to.
+
+### `pressidium_cookie_consent_rate_limit_ip_address` filter
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Filters the IP address used for rate limiting REST API endpoints.
+
+```php
+apply_filters( 'pressidium_', string $ip_address )
+```
+
+**Parameters**
+
+`$ip_address`  
+_(string)_ Client IP address.
+
+### `pressidium_cookie_consent_geo_ip_address` filter
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Filters the IP address used for geolocation.
+
+```php
+apply_filters( 'pressidium_cookie_consent_geo_ip_address', string $ip_address )
+```
+
+**Parameters**
+
+`$ip_address`  
+_(string)_ Client IP address.
+
+### `pressidium_cookie_consent_geo_server_keys` filter
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Filters the keys used to detect the country code from the `$_SERVER` superglobal for geolocation.
+
+Request headers appear as `HTTP_` followed by the header name in uppercase, with hyphens replaced by underscores (e.g. `X-Country-Code` → `HTTP_X_COUNTRY_CODE`).
+
+```php
+apply_filters( 'pressidium_cookie_consent_geo_server_keys', string $server_keys )
+```
+
+**Parameters**
+
+`$server_keys`  
+_(string)_ Indexed array of server keys. The first key found in the `$_SERVER` superglobal will be used to determine the country code.
+
+### `pressidium_cookie_consent_geo_country_code` filter
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Filters the country code for geolocation.
+
+```php
+apply_filters( 'pressidium_cookie_consent_geo_country_code', string $country_code, string $ip_address )
+```
+
+**Parameters**
+
+`$country_code`  
+_(string)_ Country code or `null` if we couldn't detect a country.
+
+`$ip_address`  
+_(string)_ Client IP address.
