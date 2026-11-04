@@ -181,6 +181,29 @@ if (pressidiumCookieConsent.allowedCategory('analytics')) {
 }
 ```
 
+#### `acceptedCategory()`
+
+> [!CAUTION]
+> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+Check if the specified category was accepted.
+
+In `opt-out` mode, before the user makes a choice, it return `true` for the categories that are enabled by default.
+
+```js
+pressidiumCookieConsent.acceptedCategory(categoryName)
+```
+
+- `categoryName` — `string`
+
+Example:
+
+```js
+if (pressidiumCookieConsent.acceptedCategory('analytics')) {
+  // User has accepted the cookie consent with the 'analytics' category enabled
+}
+```
+
 #### `validCookie()`
 
 Check if the cookie with the specified name exists (and has a non-empty value).
