@@ -165,9 +165,9 @@ For more information about how to integrate with Google tag gateway, refer to th
 
 On the “Geo Rules” tab, you can choose whether visitors from specific countries see the cookie consent in `opt-in` or `opt-out` mode.
 
-- **Default consent mode** Used for visitors who aren't located in any of the declared regions, or whose country can’t be detected (`opt-in` by default)
-- **Opt-in regions** Countries where users must explicitly consent before scripts run
-- **Opt-out regions** Countries where scripts run automatically unless the user opts out
+- **Default consent mode**: Used for visitors who aren’t located in any of the declared regions, or whose country can’t be detected (`opt-in` by default)
+- **Opt-in regions**: Countries where users must explicitly consent before scripts run
+- **Opt-out regions**: Countries where scripts run automatically unless the user opts out
 
 To add countries to a list, click the “Add Region” button, select the countries, and click “Add”. A country can only belong to one of the two lists.
 
