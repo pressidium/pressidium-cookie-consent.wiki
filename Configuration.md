@@ -1,4 +1,4 @@
-The plugin’s settings are split into ten tabs:
+The plugin’s settings are split into 12 tabs:
 
 - General
 - Cookies
@@ -6,6 +6,8 @@ The plugin’s settings are split into ten tabs:
 - Modals
 - Floating Button
 - Consent Mode
+- Tag Gateway
+- Geo Rules
 - Blocked Scripts
 - Consent Records
 - Logs
@@ -139,6 +141,39 @@ Selecting **Google Tag Manager (GTM) template** as the Implementation will show 
 * Configuring the Pressidium Cookie Consent tag
 
 For more information about how to integrate with Google Consent Mode, refer to the [Google Consent Mode](https://github.com/pressidium/pressidium-cookie-consent/wiki/Google-Consent-Mode) section of this wiki. 
+
+## Tag Gateway
+
+![Google tag gateway](https://github.com/user-attachments/assets/420d62fe-3aa7-4e2c-a9d4-31c1937328e1)
+
+On the “Tag Gateway” tab, you can enable [Google tag gateway for advertisers](https://developers.google.com/tag-platform/tag-manager/gateway/) and serve a Google tag from your own domain using your CDN, load balancer, or web server.
+
+By default, Google scripts are loaded from Google’s domains, like `https://www.googletagmanager.com/`. Google tag gateway for advertisers lets you load Google scripts from your **own domain**.
+
+There are multiple ways to set up Google tag gateway for advertisers:
+
+* [Set up with a CDN](https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide)
+* [Set up with a Tagging server](https://developers.google.com/tag-platform/tag-manager/server-side/dependency-serving?option=sgtm)
+* [Set up with a PHP proxy](https://github.com/pressidium/pressidium-cookie-consent/wiki/Google-tag-gateway#one-click-php-proxy)
+
+For more information about how to integrate with Google tag gateway, refer to the [Google tag gateway](https://github.com/pressidium/pressidium-cookie-consent/wiki/Google-tag-gateway) section of this wiki.
+
+## Geo Rules
+
+> [!CAUTION]
+> This tab will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+
+On the “Geo Rules” tab, you can choose whether visitors from specific countries see the cookie consent in `opt-in` or `opt-out` mode.
+
+- **Default consent mode** Used for visitors who aren't located in any of the declared regions, or whose country can’t be detected (`opt-in` by default)
+- **Opt-in regions** Countries where users must explicitly consent before scripts run
+- **Opt-out regions** Countries where scripts run automatically unless the user opts out
+
+To add countries to a list, click the “Add Region” button, select the countries, and click “Add”. A country can only belong to one of the two lists.
+
+The visitor’s country is detected from headers set by your server or CDN (e.g. Cloudflare’s `CF-IPCountry`). The notice at the top of the tab shows the country detected for your own current request. If no country can be detected for a visitor, they get the default consent mode.
+
+For more information about how region-based consent rules work, how the visitor’s country is detected, and how to customize country detection, refer to the [Region-based consent rules](https://github.com/pressidium/pressidium-cookie-consent/wiki/Region-based-consent-rules) section of this wiki.
 
 ## Blocked Scripts
 
