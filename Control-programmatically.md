@@ -77,7 +77,7 @@ Keep in mind that by appending the `data-cc="c-settings"` attribute to a button 
 #### `showPreferences()`
 
 > [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
 
 Show the preferences modal. Use this instead of `showSettings()`.
 
@@ -110,7 +110,7 @@ pressidiumCookieConsent.hideSettings();
 #### `hidePreferences()`
 
 > [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
 
 Hide the preferences modal.
 
@@ -184,7 +184,7 @@ if (pressidiumCookieConsent.allowedCategory('analytics')) {
 #### `acceptedCategory()`
 
 > [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
 
 Check if the specified category was accepted.
 
