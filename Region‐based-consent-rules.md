@@ -30,6 +30,24 @@ For example, to use opt-in everywhere _except_ the United States, you would:
 
 The consent mode is decided in the visitor’s browser, not when the page is rendered. That way, we serve the same HTML to every visitor, and the plugin works with full-page caching (e.g. server-side caches, caching plugins, CDNs).
 
+```mermaid
+flowchart TD
+    pageLoads([Page loads]) --> hasRegions{Any regions added?}
+    hasRegions -- No --> useDefault[Use default consent mode]
+    hasRegions -- Yes --> hasConsent{Valid consent<br/>already given?}
+    hasConsent -- Yes --> needsReconsent{Re-consent enabled<br/>and cookies changed?}
+    needsReconsent -- No --> skipLookup([Skip lookup:<br/>consent mode not needed])
+    needsReconsent -- Yes --> isCached
+    hasConsent -- No --> isCached{Country already looked up<br/>this browser session?}
+    isCached -- Yes --> matchRegion
+    isCached -- No --> geoRequest["GET /wp-json/pressidium-cookie-consent/v1/geo"]
+    geoRequest -- "Fails or takes > 1.5s" --> useDefault
+    geoRequest -- Returns result --> matchRegion{Where is the<br/>visitor's country?}
+    matchRegion -- In opt-in regions --> useOptIn[Use opt-in]
+    matchRegion -- In opt-out regions --> useOptOut[Use opt-out]
+    matchRegion -- "Neither, or not detected" --> useDefault
+```
+
 When a page loads, the plugin:
 
 1. Skips the lookup and uses the default consent mode **if you haven’t added any regions**
