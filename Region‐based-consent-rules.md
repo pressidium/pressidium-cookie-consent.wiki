@@ -40,7 +40,7 @@ flowchart TD
     needsReconsent -- Yes --> isCached
     hasConsent -- No --> isCached{Country already looked up<br/>this browser session?}
     isCached -- Yes --> matchRegion
-    isCached -- No --> geoRequest["GET /wp-json/pressidium-cookie-consent/v1/geo"]
+    isCached -- No --> geoRequest["POST /wp-json/pressidium-cookie-consent/v1/geo"]
     geoRequest -- "Fails or takes > 1.5s" --> useDefault
     geoRequest -- Returns result --> matchRegion{Where is the<br/>visitor's country?}
     matchRegion -- In opt-in regions --> useOptIn[Use opt-in]
@@ -52,13 +52,13 @@ When a page loads, the plugin:
 
 1. Skips the lookup and uses the default consent mode **if you haven’t added any regions**
 2. Skips the lookup **if the visitor has already given valid consent**, since the consent mode no longer matters by then. If you’ve enabled the “Re-consent” option and your cookies have changed, the visitor’s country is looked up again.
-3. Otherwise, gets the visitor’s country from the `GET /wp-json/pressidium-cookie-consent/v1/geo` REST API endpoint
+3. Otherwise, gets the visitor’s country from the `POST /wp-json/pressidium-cookie-consent/v1/geo` REST API endpoint
 4. Uses `opt-in` if the country is in your **opt-in regions**, `opt-out` if it’s in your **opt-out regions**, and the default consent mode otherwise
 
 The result of the lookup is stored for the rest of the browser session, so the endpoint is called at most once per session. If the lookup fails or times out (i.e. takes longer than 1.5 seconds), the default consent mode is used.
 
 > [!NOTE]
-> If you’re using a security plugin or firewall that restricts access to the WordPress REST API, make sure the `GET /wp-json/pressidium-cookie-consent/v1/geo` endpoint is reachable by anonymous visitors.
+> If you’re using a security plugin or firewall that restricts access to the WordPress REST API, make sure the `POST /wp-json/pressidium-cookie-consent/v1/geo` endpoint is reachable by anonymous visitors.
 
 ### Country detection
 
