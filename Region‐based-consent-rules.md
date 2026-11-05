@@ -55,6 +55,9 @@ When a page loads, the plugin:
 3. Otherwise, gets the visitor’s country from the `POST /wp-json/pressidium-cookie-consent/v1/geo` REST API endpoint
 4. Uses `opt-in` if the country is in your **opt-in regions**, `opt-out` if it’s in your **opt-out regions**, and the default consent mode otherwise
 
+> [!NOTE]
+> The `POST /wp-json/pressidium-cookie-consent/v1/geo` endpoint uses `POST` instead of `GET` to avoid caching by server-side caches and CDNs, which could otherwise cause one visitor to receive another visitor’s country.
+
 The result of the lookup is stored for the rest of the browser session, so the endpoint is called at most once per session. If the lookup fails or times out (i.e. takes longer than 1.5 seconds), the default consent mode is used.
 
 > [!NOTE]
