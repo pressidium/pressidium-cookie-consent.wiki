@@ -5,6 +5,12 @@ Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie co
 - **WordPress 6.0** or later
 - **PHP 8.1** or later
 
+Some features have additional requirements:
+
+- [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) via WordPress AI requires **WordPress 7.0** or later (OpenAI and Gemini work on any supported WordPress version)
+- The [MCP server](https://github.com/pressidium/pressidium-cookie-consent/wiki/MCP-Server) requires **WordPress 6.9** or later, and the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin
+
+
 ## Installation
 
 ### Automatic installation
@@ -55,10 +61,10 @@ Automatic installation is the easiest option — WordPress will handle the file 
 
 This is a free and open source WordPress plugin developed by [Pressidium®](https://pressidium.com/). Pressidium offers Managed WordPress hosting for web professionals designed to optimize the performance, security, and scalability of WordPress websites. With a strong emphasis on reliability, Pressidium utilizes high-available architecture to ensure your website’s uptime.
 
-Under the hood, it utilizes [this vanilla JavaScript cookie consent](https://github.com/orestbida/cookieconsent) by [Orest Bida](https://github.com/orestbida).
+Under the hood, it utilizes [this vanilla JavaScript cookie consent](https://github.com/orestbida/cookieconsent) (v3) by [Orest Bida](https://github.com/orestbida).
 
 ## Getting started
 
-Once the plugin is installed and activated, the cookie consent modal will start running with its default values out of the box. You can adjust its settings by navigating to wp-admin → “Cookie Consent”.
+Once the plugin is installed and activated, the cookie consent modal will start running with its default values out of the box. You can adjust its settings by navigating to wp-admin → “Cookie Consent” (or by clicking the “Settings” link of the plugin on the “Plugins” page).
 
 For more information about configuring the plugin, refer to the [Configuration](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration) section of this wiki.
