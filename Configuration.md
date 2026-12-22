@@ -13,6 +13,31 @@ The plugin’s settings are split into 12 tabs:
 - Logs
 - About
 
+> [!NOTE]
+> **Upgrading from `1.x`?** Version `2.0.0` migrates to [`vanilla-cookieconsent`](https://github.com/orestbida/cookieconsent) v3, so a few options were renamed to match it. Your existing settings are migrated automatically.
+>
+> | `1.x`          | `2.0.0`                  |
+> | -------------- | ------------------------ |
+> | Autorun        | Auto show                |
+> | Force consent  | Disable page interaction |
+> | Page scripts   | Manage script tags       |
+> | Settings modal | Preferences modal        |
+> | Swap buttons   | Flip buttons             |
+>
+> The “Delay” option, the modal transitions, and the “Primary button”/“Secondary button” options were removed, since `vanilla-cookieconsent` v3 no longer supports them.
+
+At the bottom of every tab, you’ll find the following buttons:
+
+- **Save** - Save your changes
+- **Preview Consent** — Preview the consent modal with the current (unsaved) settings
+- **Preview Settings** — Preview the preferences modal with the current (unsaved) settings
+- **Preview Floating Button** — Preview the floating button with the current (unsaved) settings
+- **Export Settings** — Download your settings as a JSON file
+- **Import Settings** — Import settings from a previously exported JSON file
+- **Reset Settings** — Reset all settings to their default values
+
+Note that your changes won’t be saved until you click the “Save” button.
+
 ## General
 
 ![General settings](https://github.com/user-attachments/assets/a8aacc18-2d92-4529-9910-4b104c582446)
@@ -20,17 +45,19 @@ The plugin’s settings are split into 12 tabs:
 Under the “General” tab, you’ll find all the basic configuration options, toggleable features, color palette, etc.
 
 ### Toggleable features
-| Option                 | Enabled                                                                                                | Disabled                                                          |
-|------------------------|--------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| **Autorun**            | Will show the cookie consent as soon as possible                                                       | You will have to manually call the `.show()` method               |
-| **Force consent**      | Page navigation will be blocked until user action                                                      | Users will be able to navigate without needing to consent first   |
-| **Auto-clear cookies** | Cookies will be deleted automatically when user opts-out of a specific category inside cookie settings | Cookies will have to be deleted manually                          |
-| **Page scripts**       | Will manage existing third-party script tags                                                           | Won't manage existing third-party script tags                     |
-| **Hide from bots**     | Won't run when a bot/crawler/webdriver is detected                                                     | Will always run, even when a bot/crawler/webdriver is detected    |
-| **Re-consent**         | Will ask users to “re-consent” when a cookies list changes                                             | Won't ask users for consent more than once                        |
-| **Record consents**    | Will record user consents to be able to provide proof of consent for auditing purposes                 | Won't record any user consents                                    |
 
-- **“Autorun”** will show the cookie consent as soon as possible. If disabled, you’ll have to manually call the `.show()` method of the global `pressidiumCookieConsent` object.
+| Option                       | Enabled                                                                                                | Disabled                                                          |
+|------------------------------|--------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| **Auto show**                | Will show the cookie consent as soon as possible                                                       | You will have to manually call the `.show()` method               |
+| **Disable page interaction** | Page interaction will be blocked until user action                                                     | Users will be able to interact without needing to consent first   |
+| **Auto-clear cookies**       | Cookies will be deleted automatically when user opts-out of a specific category inside cookie settings | Cookies will have to be deleted manually                          |
+| **Manage script tags**       | Will manage existing third-party script tags                                                           | Won’t manage existing third-party script tags                     |
+| **Hide from bots**           | Won’t run when a bot/crawler/webdriver is detected                                                     | Will always run, even when a bot/crawler/webdriver is detected    |
+| **Re-consent**               | Will ask users to “re-consent” when a cookies list changes                                             | Won’t ask users for consent more than once                        |
+| **Record consents**          | Will record user consents to be able to provide proof of consent for auditing purposes                 | Won’t record any user consents                                    |
+| **Hide empty categories**    | Will hide a cookie category if it has no cookies                                                       | Won’t hide any cookie categories                                  |
+
+- **“Auto show”** will show the cookie consent as soon as possible. If disabled, you’ll have to manually call the `.show()` method of the global `pressidiumCookieConsent` object.
 
     ```js
     // Manually show the cookie consent modal
@@ -39,41 +66,57 @@ Under the “General” tab, you’ll find all the basic configuration options, 
 
   For more information about the `pressidiumCookieConsent` object, refer to the [Control programmatically](https://github.com/pressidium/pressidium-cookie-consent/wiki/Control-programmatically) section of this wiki.
 
+- **“Disable page interaction”** will block users from interacting with the page until they make a choice.
+
 - **“Auto-clear cookies”** will clear any cookies set on the [Cookies](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#cookies) tab when the user opts-out of a specific category.
 
-- **“Page scripts”** will manage third-party script tags. For more information on how to block them, refer to the [Blocking Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
+- **“Manage script tags”** will manage third-party script tags. For more information on how to block them, refer to the [Blocking Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Blocking-scripts) section of this wiki.
+
+- **“Re-consent”** will ask users to consent again whenever you change any of the cookie tables (e.g. when you add, edit, or remove a cookie), including when you do so via the [MCP server](https://github.com/pressidium/pressidium-cookie-consent/wiki/MCP-Server).
+
+- **“Hide empty categories”** will hide any cookie category (e.g. “Functionality and Preferences cookies”) from the preferences modal, if you haven’t listed any cookies under it on the [Cookies](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#cookies) tab.
 
 ### Basic configuration options
 
-| Option            | Description                                             | Default value      |
-|-------------------|---------------------------------------------------------|--------------------|
-| Delay             | Number of milliseconds before showing the consent modal | `0` ms             |
-| Cookie Expiration | Number of days before the cookie expires                | `182` days         |
-| Cookie Path       | Path where the cookie will be set                       | `/`                |
-| Cookie Domain     | Specify your domain or a subdomain                      | Your site’s domain |
+| Option            | Description                              | Default value      |
+| ----------------- | ---------------------------------------- | ------------------ |
+| Cookie expiration | Number of days before the cookie expires | `182` days         |
+| Cookie path       | Path where the cookie will be set        | `/`                |
+| Cookie domain     | Specify your domain or a subdomain       | Your site’s domain |
 
 ### Font & Colors
 
-![Font & Colors](https://github.com/user-attachments/assets/1c834769-14f2-4b22-b918-69d2c00cf10f)
+![Font & Colors](https://github.com/user-attachments/assets/f8da220c-b5d1-490d-8d8b-ae1851d2d538)
 
-Select one of the fonts that you have installed via the Font Library (WordPress 6.5+).
+Select one of the fonts that you have installed via the Font Library (requires **WordPress 6.5 or later**).
 
-Choose one of the three predefined themes:
+Choose one of the 14 predefined themes:
 
-- Light
+- Light Blue
+- Light Fuchsia
+- Light Green
+- Light Orange
+- Light Purple
+- Light Red
+- Light Teal
 - Dark Blue
+- Dark Green
+- Dark Orange
+- Dark Purple
+- Dark Red
 - Dark Turquoise
+- Dark Yellow
 
 Then, adjust any color you wish individually.
 
 ## Cookies
 
-![Cookie tables](https://github.com/user-attachments/assets/a76636ab-0b3e-495a-8cf7-0ef31fe917f4)
+![Cookie tables](https://github.com/user-attachments/assets/fd02e503-d3fa-47d1-8a89-1dff4c079989)
 
 > [!TIP]
 > You may also leverage AI to automatically generate descriptions for the cookies used on the website. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
 
-List all of your **analytics**, **targeting**, and **preferences** cookies.
+List all of your **necessary**, **analytics**, **targeting**, and **preferences** cookies.
 
 For each cookie, fill its:
 
@@ -85,11 +128,13 @@ For each cookie, fill its:
 
 Note that the cookie **names** can be either exact matches or regular expressions (if you select the “Is Regex?” toggle).
 
-The cookie tables will be displayed on the settings modal under the “Analytics”, “Targeting”, “Preferences” or  cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
+The cookie tables will be displayed on the preferences modal under the “Strictly necessary”, “Performance and Analytics”, “Advertisement and Targeting”, and “Functionality and Preferences” cookies respectively. They will also be used by the “Auto-clear cookies” feature, which will clear these cookies when a user opts-out of their category.
+
+You can also display them on any page, using the [Pressidium Cookies Table block](https://github.com/pressidium/pressidium-cookie-consent/wiki/Pressidium-Cookies-Table-block) or the [`[pressidium_cookie_consent_cookies]` shortcode](https://github.com/pressidium/pressidium-cookie-consent/wiki/Shortcode).
 
 ## Translations
 
-![Translations](https://github.com/user-attachments/assets/fae52a50-3e7f-4aa4-bc05-a16a9d6db4ff)
+![Translations](https://github.com/user-attachments/assets/0837fe25-dc35-4857-a38a-e89607a3d2fd)
 
 > [!TIP]
 > You may also leverage AI to automatically translate your cookie consent banner and its modals to any language. For more information, refer to the [AI Integration](https://github.com/pressidium/pressidium-cookie-consent/wiki/AI-Integration) section of this wiki.
@@ -103,25 +148,58 @@ Then, add languages and fill their translations.
 
 By default, the **English** (🇬🇧) translation will be prepopulated for you.
 
+## MCP
+
+![MCP](https://github.com/user-attachments/assets/d83793c2-c9c7-4cf9-bf80-40460c6432c5)
+
+On the “MCP” tab, you can check the status of the plugin’s built-in MCP server, find its endpoint, and create an application password to connect your AI agent (e.g. Claude Code, Claude Desktop) to it.
+
+The MCP server requires **WordPress 6.9 or later**, and the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin. If the MCP Adapter plugin isn’t installed (or active), you’ll see an “Install MCP Adapter” (or “Activate MCP Adapter”) button instead.
+
+For more information about the MCP server, refer to the [MCP Server](https://github.com/pressidium/pressidium-cookie-consent/wiki/MCP-Server) section of this wiki.
+
 ## Modals
 
-![Modals](https://github.com/user-attachments/assets/30448108-0abc-4494-9104-f77356de7af5)
+![Modals](https://github.com/user-attachments/assets/3ccdd88a-3b53-49c8-8438-ba1dacadb9c0)
 
-Adjust the settings of the consent and settings modals. Select the **layout**, **position**, **transition**, and adjust the **buttons** of the consent modal. Select the **layout**, **position**, and **transition** of the settings modal.
+Adjust the settings of the consent and preferences modals.
 
-At any point, you can click the **“Preview Consent”** or **“Preview Settings”** buttons to preview the modals with the currently selected settings. Note that your changes won’t be saved until you click the “Save” button.
+### Consent Modal
+
+| Option               | Description                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| Layout               | `Box`, `Cloud`, or `Bar`                                                              |
+| Vertical position    | `Top`, `Middle`, or `Bottom`                                                          |
+| Horizontal position  | `Left`, `Center`, or `Right` (only for the `Box` and `Cloud` layouts)                 |
+| Equal weight buttons | Give all buttons the same visual weight (instead of highlighting “Accept all”)        |
+| Flip buttons         | Invert the order of the buttons                                                       |
+| Show close icon      | Show a close icon (`×`) that rejects all optional cookies (only for the `Box` layout) |
+| Show footer          | Show the footer links you’ve set under the [Translations](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#translations) tab |
+
+### Preferences Modal
+
+![Preferences modal](https://github.com/user-attachments/assets/45a6299b-dca8-472b-80f9-b8a69e3cc3e9)
+
+| Option               | Description                                   |
+| -------------------- | --------------------------------------------- |
+| Layout               | `Box` or `Bar`                                |
+| Position             | `Left` or `Right` (only for the `Bar` layout) |
+| Equal weight buttons | Give all buttons the same visual weight       |
+| Flip buttons         | Invert the order of the buttons               |
+
+At any point, you can click the **“Preview Consent”** or **“Preview Settings”** buttons to preview the consent or preferences modal with the currently selected settings. Note that your changes won’t be saved until you click the “Save” button.
 
 ## Floating Button
 
-![Floating Button](https://github.com/user-attachments/assets/35761fc9-61a7-495f-89da-4990db3bcd38)
+![Floating Button](https://github.com/user-attachments/assets/91ef0216-cd90-4e14-af78-9e4df7b3c5d4)
 
-On the “Floating Button” tab, you can enable a floating settings button that allows users to change their cookie preferences at any time.
+On the “Floating Button” tab, you can enable a floating settings button that opens the preferences modal, allowing users to change their cookie preferences at any time.
 
 You can adjust the button’s **size**, **position**, **icon**, and **transition**.
 
 ## Consent Mode
 
-![Google tag](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/c8d86198-d86e-404c-86eb-2796901ae471)
+![Google tag](https://github.com/user-attachments/assets/496cf8d6-cd45-4dbc-a278-f08156ce08d3)
 
 On the “Consent Mode” tab, you can enable [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) v2 (GCM) and integrate with:
 
@@ -130,7 +208,7 @@ On the “Consent Mode” tab, you can enable [Google Consent Mode](https://deve
 
 If you’re using Google tag, you can configure everything directly from the plugin’s settings page.
 
-![Google Tag Manager](https://github.com/user-attachments/assets/f7fe78d4-979e-4be6-bbeb-02386cd910ff)
+![Google Tag Manager](https://github.com/user-attachments/assets/50bcbcca-0998-4922-9195-95faa5dda29a)
 
 If you’re using Google Tag Manager, you can get our [Google Tag Manager template](https://tagmanager.google.com/gallery/#/owners/pressidium/templates/pressidium-cookie-consent-gtm-template) via the [Community Template Gallery](https://tagmanager.google.com/gallery/#/owners/pressidium/templates/pressidium-cookie-consent-gtm-template) (or import it manually by downloading the `template.tpl` file from the [GitHub repository](https://github.com/pressidium/pressidium-cookie-consent-gtm-template/)).
 
@@ -140,11 +218,11 @@ Selecting **Google Tag Manager (GTM) template** as the Implementation will show 
 * Create a new tag
 * Configuring the Pressidium Cookie Consent tag
 
-For more information about how to integrate with Google Consent Mode, refer to the [Google Consent Mode](https://github.com/pressidium/pressidium-cookie-consent/wiki/Google-Consent-Mode) section of this wiki. 
+For more information about how to integrate with Google Consent Mode, refer to the [Google Consent Mode](https://github.com/pressidium/pressidium-cookie-consent/wiki/Google-Consent-Mode) section of this wiki.
 
 ## Tag Gateway
 
-![Google tag gateway](https://github.com/user-attachments/assets/420d62fe-3aa7-4e2c-a9d4-31c1937328e1)
+![Google tag gateway](https://github.com/user-attachments/assets/2cd2db39-2442-422f-aa26-a2f2cf9a166d)
 
 On the “Tag Gateway” tab, you can enable [Google tag gateway for advertisers](https://developers.google.com/tag-platform/tag-manager/gateway/) and serve a Google tag from your own domain using your CDN, load balancer, or web server.
 
@@ -160,11 +238,11 @@ For more information about how to integrate with Google tag gateway, refer to th
 
 ## Blocked Scripts
 
-![Blocked Scripts tab](https://github.com/user-attachments/assets/f455cb0b-5a7d-4002-a6c7-4c1e8d39162b)
+![Blocked Scripts tab](https://github.com/user-attachments/assets/4bb5ca03-19eb-4586-a387-637177623b94)
 
 On the “Blocked Scripts” tab, you can block third-party scripts from loading until the user has given consent. That way, they won’t set any cookies that the user hasn’t explicitly consented to.
 
-For this feature to work, you’ll have to enable the “Page Scripts” option, under the General tab.
+For this feature to work, you’ll have to enable the “Manage script tags” option, under the General tab.
 
 Script blocking may not always be effective due to variations in script loading methods. To make sure that you’re GDPR-compliant, you should double-check that the scripts you’ve configured are actually getting blocked. If you experience any issues, please let us know by [opening an issue](https://github.com/pressidium/pressidium-cookie-consent/issues/new).
 
@@ -178,11 +256,11 @@ For example, to block the following script until the user has given consent for 
 
 You would enter the following:
 
-| Target Source                                    | Cookie Category |
+| Script Source                                    | Cookie Category |
 | ------------------------------------------------ | --------------- |
 | `https://www.google-analytics.com/analytics.js`  | Analytics       |
 
-You could also use a **regular expression**. For example, to block any script on the `*.google-analytics.com` domain, you could use:
+You could also use a **regular expression** (if you select the “Is Regex?” toggle). For example, to block any script on the `*.google-analytics.com` domain, you could use:
 
 ```
 ^(?:https?:)?\/\/(?:www\.)?google-analytics\.com
@@ -192,7 +270,7 @@ For more information about how to block scripts from running, refer to the [Bloc
 
 ## Consent Records
 
-![Consent Records](https://github.com/user-attachments/assets/9e597c83-c3eb-46ac-94d4-8c08bd36d1ee)
+![Consent Records](https://github.com/user-attachments/assets/c37cb053-9a76-4cb5-8016-aaae164ed699)
 
 Under the “Consent Records” tab, you’ll find all the consent records that have been collected by the plugin.
 
@@ -209,6 +287,10 @@ Note that the “Location” information is only recorded if the server responds
 
 ## Logs
 
-![Logs](https://github.com/user-attachments/assets/fb86204d-b4df-4354-b5e5-8cbc1b33b65d)
+![Logs](https://github.com/user-attachments/assets/7b099765-2ad9-4b8b-bdfb-cc95c79dc66d)
 
 Under the “Logs” tab, you’ll find logs and other information, useful for debugging.
+
+## About
+
+Under the “About” tab, you’ll find an overview of the plugin’s features, along with links to its documentation, support forum, and GitHub repository.
