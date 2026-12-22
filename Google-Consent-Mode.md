@@ -1,4 +1,4 @@
-![Google tag](https://github.com/pressidium/pressidium-cookie-consent/assets/6157348/c8d86198-d86e-404c-86eb-2796901ae471)
+![Google tag](https://github.com/user-attachments/assets/bb2e1ade-a3fd-417d-b235-484dc48f558c)
 
 On the “Consent Mode” tab, you can enable [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) v2 (GCM) and integrate with:
 
@@ -7,7 +7,7 @@ On the “Consent Mode” tab, you can enable [Google Consent Mode](https://deve
 
 If you’re using Google tag, you can configure everything directly from the plugin’s settings page.
 
-![Google Tag Manager](https://github.com/user-attachments/assets/f7fe78d4-979e-4be6-bbeb-02386cd910ff)
+![Google Tag Manager](https://github.com/user-attachments/assets/85c0cbfa-5d53-4fe2-865b-ae5e7a7192c7)
 
 If you’re using Google Tag Manager, you can get our [Google Tag Manager template](https://tagmanager.google.com/gallery/#/owners/pressidium/templates/pressidium-cookie-consent-gtm-template) via the [Community Template Gallery](https://tagmanager.google.com/gallery/#/owners/pressidium/templates/pressidium-cookie-consent-gtm-template) (or import it manually by downloading the `template.tpl` file from the [GitHub repository](https://github.com/pressidium/pressidium-cookie-consent-gtm-template/)).
 
