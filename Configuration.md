@@ -40,7 +40,7 @@ Note that your changes won’t be saved until you click the “Save” button.
 
 ## General
 
-![General settings](https://github.com/user-attachments/assets/a8aacc18-2d92-4529-9910-4b104c582446)
+![General settings](https://github.com/user-attachments/assets/5dd628ae-fd79-4f26-b2b7-2843c574c481)
 
 Under the “General” tab, you’ll find all the basic configuration options, toggleable features, color palette, etc.
 
