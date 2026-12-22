@@ -4,9 +4,9 @@ In this section, we’ll explore the various ways to _block_ those scripts from 
 
 ## Controlling scripts automatically
 
-![Blocked Scripts tab](https://github.com/user-attachments/assets/f455cb0b-5a7d-4002-a6c7-4c1e8d39162b)
+![Blocked Scripts tab](https://github.com/user-attachments/assets/78675f3c-8325-439f-a335-f401b42e3212)
 
-1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
+1. Enable **Manage script tags** (formerly “Page Scripts”), under the “General” tab of the cookie consent plugin
 2. Configure the “Blocked Scripts” tab (for more information, refer to the [Blocked Scripts](https://github.com/pressidium/pressidium-cookie-consent/wiki/Configuration#blocked-scripts) section of this wiki)
 3. That’s it! :tada:
 
@@ -22,14 +22,14 @@ The plugin will automatically:
 
 If your theme/plugin contains a `<script>` tag you can control, you have to:
 
-1. Enable **Page Scripts**, under the “General” tab of the cookie consent plugin
+1. Enable **Manage script tags** (formerly “Page Scripts”), under the “General” tab of the cookie consent plugin
 2. Set the `type` of your `script` tag to `"text/plain"`
-3. Set the `data-cookiecategory` attribute to `"analytics"`, `"targeting"`, or `"preferences"`
+3. Set the `data-category` attribute to `"analytics"`, `"targeting"`, or `"preferences"`
 
 ```html
-<script type="text/plain" data-cookiecategory="analytics" src="analytics.js" defer></script>
+<script type="text/plain" data-category="analytics" src="analytics.js" defer></script>
 
-<script type="text/plain" data-cookiecategory="targeting">
+<script type="text/plain" data-category="targeting">
   // Targeting JavaScript
 </script>
 ```
