@@ -68,7 +68,7 @@ flowchart LR
 
 ### Setting it up
 
-![Google tag gateway](https://github.com/user-attachments/assets/420d62fe-3aa7-4e2c-a9d4-31c1937328e1)
+![Google tag gateway](https://github.com/user-attachments/assets/c37975cb-1d0c-48bd-a0bd-f6960c2933ff)
 
 1. In your WordPress admin dashboard, go to **Cookie Consent → Tag Gateway**
 2. Toggle **Google tag gateway proxy** to **on**
