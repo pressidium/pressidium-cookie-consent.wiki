@@ -1,8 +1,11 @@
 The plugin exposes both client-side and server-side APIs to control the cookie consent modal programmatically.
 
+> [!IMPORTANT]
+> Version `2.0.0` of the Pressidium Cookie Consent plugin upgraded the underlying library to [CookieConsent v3](https://cookieconsent.orestbida.com/). Some methods (`accept()`, `showSettings()`, `hideSettings()`) were removed or renamed. See [Upgrading from 1.x](#upgrading-from-1x) below.
+
 ## Client-side API
 
-The plugin exposes the `pressidiumCookieConsent` object on the `window` object.
+The plugin exposes the `pressidiumCookieConsent` object on the `window` object. It’s the [CookieConsent v3 API](https://cookieconsent.orestbida.com/reference/api-reference.html), with a few additions.
 
 ### Show/hide modals
 
@@ -11,25 +14,21 @@ The plugin exposes the `pressidiumCookieConsent` object on the `window` object.
 Show the consent modal.
 
 ```js
-pressidiumCookieConsent.show(optionalDelay, createModal)
+pressidiumCookieConsent.show(createModal)
 ```
 
-- `optionalDelay` — (optional) `number`
 - `createModal` — (optional) `boolean`
 
-Pass `true` to the `createModal` parameter to create a modal if it doesn’t exist.
+Pass `true` to the `createModal` parameter to create the modal if it doesn’t exist (e.g. if consent has already been given).
 
 Examples:
 
 ```js
-// Immediately show the consent modal
+// Show the consent modal
 pressidiumCookieConsent.show();
 
-// Wait 250 ms, then show the consent modal
-pressidiumCookieConsent.show(250);
-
 // Show the consent modal. If it doesn't already exist, create one
-pressidiumCookieConsent.show(0, true);
+pressidiumCookieConsent.show(true);
 ```
 
 #### `hide()`
@@ -40,77 +39,30 @@ Hide the consent modal.
 pressidiumCookieConsent.hide()
 ```
 
-Example:
-
-```js
-// Hide the consent modal
-pressidiumCookieConsent.hide();
-```
-
-#### `showSettings()`
-
-Show the settings modal.
-
-```js
-pressidiumCookieConsent.showSettings(optionalDelay)
-```
-
-- `optionalDelay` — (optional) `number`
-
-Examples:
-
-```js
-// Immediately show the settings modal
-pressidiumCookieConsent.showSettings();
-
-// Wait 250 ms, then show the settings modal
-pressidiumCookieConsent.showSettings(250);
-```
-
-Keep in mind that by appending the `data-cc="c-settings"` attribute to a button (or link) within the consent modal, users can access the settings modal.
-
-```html
-<!-- button with the `data-cc="c-settings"` attribute in the consent modal -->
-<button type="button" aria-label="View cookie settings" data-cc="c-settings">Cookie settings</button>
-```
-
 #### `showPreferences()`
 
-> [!CAUTION]
-> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
-Show the preferences modal. Use this instead of `showSettings()`.
+Show the preferences modal (formerly known as the “settings modal”).
 
 ```js
 pressidiumCookieConsent.showPreferences()
 ```
 
-Examples:
-
-```js
-// Immediately show the preferences modal
-pressidiumCookieConsent.showPreferences();
-```
-
-#### `hideSettings()`
-
-Hide the settings modal.
-
-```js
-pressidiumCookieConsent.hideSettings()
-```
-
 Example:
 
 ```js
-// Hide the settings modal
-pressidiumCookieConsent.hideSettings();
+// Show the preferences modal
+pressidiumCookieConsent.showPreferences();
 ```
 
-#### `hidePreferences()`
+Keep in mind that by appending the `data-cc="show-preferencesModal"` attribute to a button (or link), users can open the preferences modal by clicking it.
 
-> [!CAUTION]
-> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
+```html
+<button type="button" data-cc="show-preferencesModal">Cookie preferences</button>
+```
+
+For backwards compatibility, buttons (or links) with the `data-cc="c-settings"` attribute will open the preferences modal as well.
+
+#### `hidePreferences()`
 
 Hide the preferences modal.
 
@@ -118,77 +70,44 @@ Hide the preferences modal.
 pressidiumCookieConsent.hidePreferences()
 ```
 
-Example:
-
-```js
-// Hide the preferences modal
-pressidiumCookieConsent.hidePreferences();
-```
-
 ### Manage cookies/scripts
 
-#### `accept()`
+#### `acceptCategory()`
 
-Accept one (or more) cookie categories.
+Accept one (or more) cookie categories. This method replaces the `accept()` method of 1.x.
 
 ```js
-pressidiumCookieConsent.accept(acceptedCategories, optionalRejectedCategories)
+pressidiumCookieConsent.acceptCategory(categories, excludedCategories)
 ```
 
-- `acceptedCategories` — `string` or `string[]`
-- `optionalRejectedCategories` — (optional) `string[]`
+- `categories` — (optional) `string` or `string[]`
+- `excludedCategories` — (optional) `string[]`
 
 Examples:
 
 ```js
 // Accept all categories
-pressidiumCookieConsent.accept('all');
+pressidiumCookieConsent.acceptCategory('all');
 
 // Accept none (reject all)
-pressidiumCookieConsent.accept([]);
+pressidiumCookieConsent.acceptCategory([]);
 
 // Accept only the `analytics` category
-pressidiumCookieConsent.accept('analytics');
+pressidiumCookieConsent.acceptCategory('analytics');
 
 // Accept the `analytics` and `targeting` categories
-pressidiumCookieConsent.accept(['analytics', 'targeting']);
+pressidiumCookieConsent.acceptCategory(['analytics', 'targeting']);
 
-// Accept all currently selected categories inside modal
-pressidiumCookieConsent.accept();
+// Accept all currently selected categories inside the preferences modal
+pressidiumCookieConsent.acceptCategory();
 
-// Accept all except of the `analytics` category
-pressidiumCookieConsent.accept('all', ['analytics']);
-
-// Accept all except of the `analytics` and `targeting` categories
-pressidiumCookieConsent.accept('all', ['analytics', 'targeting']);
-```
-
-#### `allowedCategory()`
-
-Check if the specified category is allowed (i.e. the user has given consent for that category).
-
-```js
-pressidiumCookieConsent.allowedCategory(categoryName)
-```
-
-- `categoryName` — `string`
-
-Example:
-
-```js
-if (pressidiumCookieConsent.allowedCategory('analytics')) {
-  // User has accepted the cookie consent with the 'analytics' category enabled
-}
+// Accept all except the `analytics` category
+pressidiumCookieConsent.acceptCategory('all', ['analytics']);
 ```
 
 #### `acceptedCategory()`
 
-> [!CAUTION]
-> This method will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
 Check if the specified category was accepted.
-
-In `opt-out` mode, before the user makes a choice, it return `true` for the categories that are enabled by default.
 
 ```js
 pressidiumCookieConsent.acceptedCategory(categoryName)
@@ -202,6 +121,44 @@ Example:
 if (pressidiumCookieConsent.acceptedCategory('analytics')) {
   // User has accepted the cookie consent with the 'analytics' category enabled
 }
+```
+
+#### `allowedCategory()`
+
+Alias of `acceptedCategory()`, kept for backwards compatibility (e.g. for third-party integrations written for 1.x).
+
+```js
+pressidiumCookieConsent.allowedCategory(categoryName)
+```
+
+#### `validConsent()`
+
+Check if consent has been given (and is still valid, e.g. it hasn’t expired and no re-consent is required).
+
+```js
+if (pressidiumCookieConsent.validConsent()) {
+  // User has already expressed their choice
+}
+```
+
+#### `getUserPreferences()`
+
+Return the user’s preferences, e.g. the accepted and rejected categories.
+
+```js
+const { acceptType, acceptedCategories, rejectedCategories } = pressidiumCookieConsent.getUserPreferences();
+```
+
+#### `getCookie()`
+
+Return the value of the consent cookie (or a single field of it).
+
+```js
+// Return the whole consent cookie
+const cookie = pressidiumCookieConsent.getCookie();
+
+// Return the accepted categories
+const categories = pressidiumCookieConsent.getCookie('categories');
 ```
 
 #### `validCookie()`
@@ -227,57 +184,96 @@ if (pressidiumCookieConsent.validCookie('_gid')) {
 Erase the cookies with the specified name(s).
 
 ```js
-pressidiumCookieConsent.eraseCookies(cookieNames, optionalPath, optionalDomains)
+pressidiumCookieConsent.eraseCookies(cookies, path, domain)
 ```
 
-- `cookieNames` — `string[]`
+- `cookies` — `string`, `RegExp`, or `(string|RegExp)[]`
 - `path` — (optional) `string`
-- `domains` — (optional) `string[]`
+- `domain` — (optional) `string`
 
 Examples:
 
 ```js
-// Erase `cc_cookie` if it exists
-pressidiumCookieConsent.eraseCookies(['cc_cookie']);
+// Erase the `_gid` cookie if it exists
+pressidiumCookieConsent.eraseCookies('_gid');
 
 // Erase these 2 cookies
 pressidiumCookieConsent.eraseCookies(['cookie1', 'cookie2']);
 
-// Pass the optional `path` parameter
-pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo');
+// Erase all cookies starting with `_ga`
+pressidiumCookieConsent.eraseCookies(/^_ga/);
 
-// Pass the optional `path` and `domains` parameters
-pressidiumCookieConsent.eraseCookies(['cc_cookie'], '/demo', [location.hostname]);
+// Pass the optional `path` and `domain` parameters
+pressidiumCookieConsent.eraseCookies('_gid', '/demo', location.hostname);
 ```
 
 #### `loadScript()`
 
-Load a previously blocked script.
+Load a script. Returns a `Promise` that resolves to `true` if the script was loaded successfully.
 
 ```js
-pressidiumCookieConsent.loadScript(path, callback, optionalCustomAttributes)
+pressidiumCookieConsent.loadScript(src, attributes)
 ```
 
-- `path` — `string`
-- `callback` — `function`
-- `optionalCustomAttributes` — `object[]`
+- `src` — `string`
+- `attributes` — (optional) `object`
 
 Examples:
 
 ```js
-pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js', () => {
-  // Script loaded, do something
-});
+pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js')
+  .then((loaded) => {
+    // Script loaded, do something
+  });
 
-pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js', () => {
-  // Script loaded, do something
-}, [
-  { name: 'id', value: 'ga_id' },
-  { name: 'another-attribute', value: 'value' },
-]);
+pressidiumCookieConsent.loadScript('https://www.google-analytics.com/analytics.js', {
+  id: 'ga_id',
+  'another-attribute': 'value',
+});
+```
+
+### Languages
+
+#### `getCurrentLanguage()`
+
+Return the language code of the current language of the modals (e.g. `en`).
+
+```js
+const language = pressidiumCookieConsent.getCurrentLanguage();
+```
+
+#### `setLanguage()`
+
+Change the language of the modals. Returns a `Promise` that resolves to `true` if the language was changed.
+
+```js
+pressidiumCookieConsent.setLanguage('de');
+```
+
+### Floating button
+
+The plugin also exposes the `pressidiumFloatingButton` object on the `window` object.
+
+```js
+// Show the floating button
+pressidiumFloatingButton.show();
+
+// Hide the floating button
+pressidiumFloatingButton.hide();
 ```
 
 ### Events
+
+#### `pressidium-cookie-consent-first-consent`
+
+A custom event that gets triggered only the very first time the user expresses their choice of consent (accept/reject).
+
+```js
+window.addEventListener('pressidium-cookie-consent-first-consent', (event) => {
+  // `cookie` contains the current value of the consent cookie
+  const { cookie } = event.detail;
+});
+```
 
 #### `pressidium-cookie-consent-accepted`
 
@@ -300,10 +296,22 @@ A custom event that gets triggered:
 * When the user changes their preferences (i.e. accepts/rejects a cookie category), only if consent has already been given
 
 ```js
-window.addEventListener('pressidium-cookie-consent-accepted', (event) => {
+window.addEventListener('pressidium-cookie-consent-changed', (event) => {
   // `cookie` contains the current value of the consent cookie
   // `changedCategories` is an array of the categories whose state (accepted/rejected) just changed
-  const { cookie, changedCategories } = event.detail;
+  // `changedServices` is an object of the services whose state just changed, per category
+  const { cookie, changedCategories, changedServices } = event.detail;
+});
+```
+
+#### `pressidium-cookie-consent-modal-shown`, `pressidium-cookie-consent-modal-hidden`, `pressidium-cookie-consent-modal-ready`
+
+Custom events that get triggered when a modal is shown, hidden, or created and appended to the DOM, respectively.
+
+```js
+window.addEventListener('pressidium-cookie-consent-modal-shown', (event) => {
+  // `modalName` is either `consentModal` or `preferencesModal`
+  const { modalName } = event.detail;
 });
 ```
 
@@ -369,74 +377,40 @@ apply_filters( 'pressidium_cookie_consent_tag_gateway_host', string $host )
 
 **Parameters**
 
-`$host`
+`$host`  
 _(string)_ The `*.fps.goog` host the Google tag gateway proxy sends requests to.
 
 ### `pressidium_cookie_consent_rate_limit_ip_address` filter
 
-> [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
-Filters the IP address used for rate limiting REST API endpoints.
+Filters the IP address used for rate limiting the REST API endpoint that records consents. Useful if your site is behind a reverse proxy or a CDN, where `$_SERVER['REMOTE_ADDR']` is the IP address of the proxy.
 
 ```php
-apply_filters( 'pressidium_', string $ip_address )
+apply_filters( 'pressidium_cookie_consent_rate_limit_ip_address', string $ip_address )
 ```
 
 **Parameters**
 
 `$ip_address`  
-_(string)_ Client IP address.
+_(string)_ Client IP address. Defaults to `$_SERVER['REMOTE_ADDR']`.
 
-### `pressidium_cookie_consent_geo_ip_address` filter
-
-> [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
-Filters the IP address used for geolocation.
+**Example**
 
 ```php
-apply_filters( 'pressidium_cookie_consent_geo_ip_address', string $ip_address )
+add_filter( 'pressidium_cookie_consent_rate_limit_ip_address', function ( $ip_address ) {
+    return $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $ip_address;
+} );
 ```
 
-**Parameters**
+## Upgrading from `1.x`
 
-`$ip_address`  
-_(string)_ Client IP address.
-
-### `pressidium_cookie_consent_geo_server_keys` filter
-
-> [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
-Filters the keys used to detect the country code from the `$_SERVER` superglobal for geolocation.
-
-Request headers appear as `HTTP_` followed by the header name in uppercase, with hyphens replaced by underscores (e.g. `X-Country-Code` → `HTTP_X_COUNTRY_CODE`).
-
-```php
-apply_filters( 'pressidium_cookie_consent_geo_server_keys', string $server_keys )
-```
-
-**Parameters**
-
-`$server_keys`  
-_(string)_ Indexed array of server keys. The first key found in the `$_SERVER` superglobal will be used to determine the country code.
-
-### `pressidium_cookie_consent_geo_country_code` filter
-
-> [!CAUTION]
-> This filter will be included in version `2.0.0` of the Pressidium Cookie Consent plugin. It has not been released yet. The information provided here is subject to change.
-
-Filters the country code for geolocation.
-
-```php
-apply_filters( 'pressidium_cookie_consent_geo_country_code', string $country_code, string $ip_address )
-```
-
-**Parameters**
-
-`$country_code`  
-_(string)_ Country code or `null` if we couldn't detect a country.
-
-`$ip_address`  
-_(string)_ Client IP address.
+| `1.x`                                                 | `2.x`                                                                  |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| `show(delay, createModal)`                            | `show(createModal)`                                                    |
+| `showSettings(delay)`                                 | `showPreferences()`                                                    |
+| `hideSettings()`                                      | `hidePreferences()`                                                    |
+| `accept(categories, rejectedCategories)`              | `acceptCategory(categories, excludedCategories)`                       |
+| `allowedCategory(category)`                           | `acceptedCategory(category)` (`allowedCategory()` still works)         |
+| `eraseCookies(cookieNames, path, domains)`            | `eraseCookies(cookies, path, domain)`                                  |
+| `loadScript(path, callback, customAttributes)`        | `loadScript(src, attributes)` (returns a `Promise`)                    |
+| `data-cc="c-settings"`                                | `data-cc="show-preferencesModal"` (`data-cc="c-settings"` still works) |
+| `<script data-cookiecategory="analytics">`            | `<script data-category="analytics">`                                   |
