@@ -1,4 +1,6 @@
-![Pressidium Cookie Consent](https://github.com/user-attachments/assets/e4bd515e-86d1-41c9-ace5-dca7ab06584b)
+<p align="center">
+    <img width="128" height="128" src="https://github.com/user-attachments/assets/4cc4c153-ff5c-442d-af8a-bec7cc0707de" />
+</p>
 
 **Pressidium Cookie Consent** makes it easy to add a stylish, customizable cookie consent banner to your website and conditionally load third-party scripts (analytics, performance, targeting, etc.) based on the user-selected preferences to help you comply with EU GDPR cookie law, CCPA, and similar regulations.
 
