@@ -1,4 +1,6 @@
-Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie consent banner to your website and conditionally load third-party scripts (analytics, performance, targeting, etc.) based on the user-selected preferences to help you comply with EU GDPR cookie law, CCPA, and similar regulations.
+![Pressidium Cookie Consent](https://github.com/user-attachments/assets/e4bd515e-86d1-41c9-ace5-dca7ab06584b)
+
+**Pressidium Cookie Consent** makes it easy to add a stylish, customizable cookie consent banner to your website and conditionally load third-party scripts (analytics, performance, targeting, etc.) based on the user-selected preferences to help you comply with EU GDPR cookie law, CCPA, and similar regulations.
 
 ## Requirements
 
@@ -14,6 +16,8 @@ Some features have additional requirements:
 ## Installation
 
 ### Automatic installation
+
+![Installing Pressidium Cookie Consent](https://github.com/user-attachments/assets/0207aaf8-d39e-4a59-bd2b-bc876c438b42)
 
 Automatic installation is the easiest option — WordPress will handle the file transfer, and you won’t need to leave your web browser.
 
